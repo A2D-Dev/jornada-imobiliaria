@@ -50,7 +50,8 @@
             type="text"
             id="nome"
             [placeholder]="tipoPessoa() === 'PF' ? 'Digite nome completo' : 'Digite Razão Social'"
-            (input)="nome.set($any($event.target).value)"    
+            (input)="nome.set($any($event.target).value)"
+            (blur)="limparEspacosNome()"    
             [value]="nome()"              
           >  
             

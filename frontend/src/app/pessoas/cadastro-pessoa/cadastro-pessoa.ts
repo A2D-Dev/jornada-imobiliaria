@@ -46,6 +46,10 @@ export class CadastroPessoa {
     return pendencias;
   });
 
+  protected limparEspacosNome(): void {
+    this.nome.set(this.nome().trim());
+  }
+
   limparCpf(documento: string): string {
     let cpfLimpo = '';
 
@@ -433,5 +437,5 @@ export class CadastroPessoa {
     } else {
       this.erroCampoEmail.set('');
     }
-  }
+  }  
 }
