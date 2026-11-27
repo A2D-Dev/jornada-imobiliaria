@@ -9,6 +9,7 @@ import { Component, computed,signal } from '@angular/core';
 export class CadastroPessoa {
   protected readonly tipoPessoa = signal('PF');
   protected readonly nome = signal('');
+  protected readonly razaoSocial = signal('');
   protected readonly cpf = signal('');
   protected readonly cnpj = signal('');
   protected readonly erroCampoDocumento = signal('');
@@ -19,16 +20,26 @@ export class CadastroPessoa {
   protected readonly pendenciasIdentificacao = computed(() => {
     let pendencias = 0;
 
-    if (this.nome() === '') {
-      pendencias++;
-    }
-
     if (this.tipoPessoa() === 'PF') {
+
+      // Verifica o Nome completo
+      if (this.nome().trim() === '') {
+        pendencias++;
+      }
+
+      // Verifica o CPF
       if (this.cpf() === '' || !this.validarCpf(this.cpf())) {
         pendencias++;
       }
-    }
-    else if (this.tipoPessoa() === 'PJ') {
+
+    } else {
+
+      // Verifica a Razão Social
+      if (this.razaoSocial().trim() === '') {
+        pendencias++;
+      }
+
+      // Verifica o CNPJ
       if (this.cnpj() === '' || !this.validarCnpj(this.cnpj())) {
         pendencias++;
       }
@@ -47,7 +58,11 @@ export class CadastroPessoa {
   });
 
   protected limparEspacosNome(): void {
-    this.nome.set(this.nome().trim());
+    if (this.tipoPessoa() === 'PF') {
+      this.nome.set(this.nome().trim());
+    } else {
+      this.razaoSocial.set(this.razaoSocial().trim());
+    }    
   }
 
   limparCpf(documento: string): string {
