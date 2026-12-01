@@ -445,6 +445,9 @@ export class CadastroPessoa {
   }
 
   validarCampoEmail() {
+    // Remove espaços e transforma o e-mail em minúsculas
+    this.email.set(this.email().trim().toLowerCase());
+    
     if (this.email().trim() === '') {
       this.erroCampoEmail.set('Informe o e-mail.');
     } else if (!this.validarEmail(this.email())) {
